@@ -1,3 +1,7 @@
 SpeechRecognition
 pyttsx3
 PyAudio
+fastapi
+pydantic
+groq
+python-dotenv
