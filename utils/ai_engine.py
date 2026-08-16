@@ -1,34 +1,41 @@
 import os
-from dotenv import load_dotenv
 from groq import Groq
-
-load_dotenv()
-
-api_key = os.getenv("GROQ_API_KEY")
-client = Groq(api_key=api_key)
 
 
 def ask_ai(prompt, language="English"):
-    system_prompt = f"""
-You are Smart AI Study Assistant.
 
-Answer in {language}.
+    api_key = os.getenv("GROQ_API_KEY")
 
-Explain everything simply for students.
-"""
+    if not api_key:
+        return "GROQ_API_KEY is missing in Vercel Environment Variables."
 
     try:
+
+        client = Groq(api_key=api_key)
+
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
+
             messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": prompt},
+                {
+                    "role": "system",
+                    "content": (
+                        "You are Smart AI Study Assistant. "
+                        f"Answer in {language}. "
+                        "Explain everything simply for students."
+                    )
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
             ],
+
             temperature=0.5,
-            max_tokens=1024,
+            max_tokens=1024
         )
 
         return response.choices[0].message.content
 
     except Exception as e:
-        return f"Error: {e}"
+        return f"AI Error: {str(e)}"
